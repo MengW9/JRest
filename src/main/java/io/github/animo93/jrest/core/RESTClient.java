@@ -109,6 +109,7 @@ public final class RESTClient implements APIClient {
     }
 
     private void setRequestBody(final HttpRequest.Builder requestBuilder,final APIRequestRecord apiRequestRecord) throws IOException {
+        HttpRequest.BodyPublisher bodyPublisher = HttpRequest.BodyPublishers.noBody();
         if(apiRequestRecord.httpMethod().toString().equals("POST") || apiRequestRecord.httpMethod().toString().equals("PATCH")
                 || apiRequestRecord.httpMethod().toString().equals("PUT")) {
             Optional<Object> requestObjectOptional = apiRequestRecord.requestObject();
@@ -122,12 +123,10 @@ public final class RESTClient implements APIClient {
                 }
                 final String json = builder.toString();
                 logger.debug("request json {}" ,json);
-                requestBuilder.method(apiRequestRecord.httpMethod().toString(),
-                        HttpRequest.BodyPublishers.ofString(json));
-            }//TODO Add else block for null values
-        }else {
-            requestBuilder.method(apiRequestRecord.httpMethod().toString(), HttpRequest.BodyPublishers.noBody());
+                bodyPublisher = HttpRequest.BodyPublishers.ofString(json);
+            }
         }
+        requestBuilder.method(apiRequestRecord.httpMethod().toString(), bodyPublisher);
     }
 
     private void setAuthentication(final HttpRequest.Builder requestBuilder,final APIRequestRecord apiRequestRecord) {

@@ -6,6 +6,7 @@ module jRest.test {
     requires org.apache.commons.codec;
     requires org.apache.logging.log4j;
     requires java.net.http;
+    requires jdk.httpserver;
     requires org.junit.jupiter.api;
     requires org.mockito;
 
